@@ -162,3 +162,14 @@ with side_col:
   for key, func in sections.items():
     if key != active:
       func(is_main=False)
+from pathlib import Path
+
+st.divider()
+st.subheader("🎬 햄스터와 비둘기")
+
+video = Path(__file__).parent / "my_video.mp4"
+if video.exists():
+    st.video(str(video))
+    st.caption("AI(Google Flow)로 만든 영상입니다.")
+else:
+    st.info("영상 파일(my_video.mp4)을 찾을 수 없어요.")
